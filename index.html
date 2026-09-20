@@ -1,453 +1,1336 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kuis Teks Anekdot Kelas 10</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
-        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
-        .fade-in { animation: fadeIn 0.4s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb { background: #c7c7cc; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #a1a1a6; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anekdot Master — Kuis Essay Bahasa Indonesia Kelas 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ff;
+  --ink:#131a3a;
+  --ink-soft:#4a5378;
+  --muted:#7c86ab;
+  --card:#ffffff;
+  --line:#e6e9f7;
+  --brand:#5b5bd6;
+  --brand-2:#8b5cf6;
+  --brand-3:#06b6d4;
+  --brand-soft:#eef0ff;
+  --ok:#0ea45f;
+  --ok-soft:#e6f8ef;
+  --warn:#e08a00;
+  --warn-soft:#fff5e0;
+  --bad:#e02f4d;
+  --bad-soft:#ffeaee;
+  --radius:22px;
+  --shadow:0 18px 45px -20px rgba(30,32,90,.35);
+  --shadow-sm:0 8px 22px -14px rgba(30,32,90,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  min-height:100%;
+  overflow-x:hidden;
+}
+/* ===== background decorations ===== */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(1100px 620px at 12% -10%,#dfe3ff 0%,transparent 60%),
+  radial-gradient(900px 600px at 92% 8%,#d9f0ff 0%,transparent 55%),
+  radial-gradient(900px 700px at 50% 110%,#f1e4ff 0%,transparent 60%),
+  #eef1ff;}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 18s ease-in-out infinite}
+.blob.b1{width:420px;height:420px;background:#a5b4ff;top:-120px;left:-80px}
+.blob.b2{width:380px;height:380px;background:#8ee6ff;top:30%;right:-120px;animation-delay:-6s}
+.blob.b3{width:420px;height:420px;background:#e9c8ff;bottom:-160px;left:25%;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(20px,-30px,0) scale(1.06)}}
+
+/* ===== layout ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:26px 20px 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.3px}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2) 60%,var(--brand-3));color:#fff;
+  box-shadow:0 12px 24px -12px rgba(91,91,214,.9)}
+.brand small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.keychip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);
+  border:1px solid var(--line);border-radius:100px;padding:7px 8px 7px 14px;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+  box-shadow:var(--shadow-sm);cursor:pointer;transition:.2s;white-space:nowrap}
+.keychip:hover{transform:translateY(-1px)}
+.keychip .dot{width:9px;height:9px;border-radius:50%;background:#c7cbe0;box-shadow:0 0 0 4px rgba(199,203,224,.25)}
+.keychip.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(14,164,95,.18)}
+.keychip.on{color:#0b7a48}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.screen{display:none;animation:fade .45s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;padding:42px 40px 38px;border-radius:28px;color:#fff;
+  background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 45%,#0ea5e9 115%);box-shadow:0 30px 60px -30px rgba(79,70,229,.75)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-160px;
+  background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.hero .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-1px;margin:16px 0 12px;max-width:16ch}
+.hero p{max-width:62ch;color:rgba(255,255,255,.9);font-size:15.5px;line-height:1.65}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
+.hero .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:12px;
+  font-size:12.5px;font-weight:600;backdrop-filter:blur(4px)}
+.hero-figure{position:absolute;right:34px;bottom:-10px;font-size:150px;opacity:.16;transform:rotate(-8deg);user-select:none}
+
+/* ===== buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:14.5px;border-radius:14px;padding:14px 22px;transition:.2s;letter-spacing:.1px}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 16px 30px -16px rgba(91,91,214,.95)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-dark{background:#131a3a;color:#fff;box-shadow:0 16px 30px -18px rgba(19,26,58,.9)}
+.btn-dark:hover{background:#1f2850}
+.btn-ghost{background:#fff;color:var(--ink);border:1.6px solid var(--line)}
+.btn-ghost:hover{border-color:#c9cffa;background:#fafbff}
+.btn-soft{background:var(--brand-soft);color:var(--brand);border:1.6px solid #dcdfff}
+.btn-soft:hover{background:#e5e8ff}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:grayscale(.35);box-shadow:none}
+.btn.sm{padding:10px 16px;font-size:13px;border-radius:12px}
+.btn.block{width:100%}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;position:relative;z-index:2}
+.actions.on-hero .btn-ghost{background:rgba(255,255,255,.95);border-color:transparent}
+.actions.on-hero .btn-ghost:hover{background:#fff}
+
+/* ===== home grid ===== */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.mini{padding:20px 20px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.mini .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;margin-bottom:12px;background:var(--brand-soft)}
+.mini h4{font-size:14.5px;margin-bottom:6px}
+.mini p{font-size:13px;color:var(--ink-soft);line-height:1.6}
+.hintbar{margin-top:20px;display:flex;gap:12px;align-items:flex-start;background:#fff8e8;border:1px solid #ffe3ad;
+  color:#8a5b00;border-radius:16px;padding:14px 16px;font-size:13.2px;line-height:1.6}
+.hintbar b{color:#7a4f00}
+.section-title{font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:34px 0 14px}
+.q-preview{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow-sm)}
+.qp .num{flex:0 0 30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:800}
+.qp p{font-size:13.2px;color:var(--ink-soft);line-height:1.55}
+
+/* ===== modal ===== */
+.overlay{position:fixed;inset:0;background:rgba(19,26,58,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:80}
+.overlay.open{display:flex;animation:fade .25s ease both}
+.modal{width:100%;max-width:560px;background:#fff;border-radius:26px;box-shadow:0 40px 80px -30px rgba(10,15,50,.6);
+  max-height:92vh;overflow:auto;animation:pop .32s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.modal-head{padding:24px 26px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.modal-head h3{font-size:20px;letter-spacing:-.4px}
+.modal-head p{font-size:13.2px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
+.xbtn{border:none;background:#f2f4fe;color:var(--ink-soft);width:34px;height:34px;border-radius:11px;cursor:pointer;font-size:16px;flex:0 0 auto}
+.xbtn:hover{background:#e8ebff;color:var(--ink)}
+.modal-body{padding:20px 26px 26px}
+.label{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.prov{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prov button{position:relative;border:1.6px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px;cursor:pointer;
+  font-family:inherit;font-weight:700;font-size:13px;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:8px;transition:.18s}
+.prov button .g{font-size:20px}
+.prov button:hover{border-color:#c9cffa;transform:translateY(-2px)}
+.prov button.sel{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);box-shadow:0 10px 20px -14px rgba(91,91,214,.9)}
+.prov button .tick{position:absolute;top:7px;right:8px;font-size:11px;opacity:0}
+.prov button.sel .tick{opacity:1}
+.field{position:relative;margin-top:6px}
+input[type=text],input[type=password],textarea{width:100%;font-family:inherit;font-size:14.5px;color:var(--ink);
+  border:1.6px solid var(--line);border-radius:14px;padding:14px 46px 14px 15px;background:#fbfcff;transition:.18s}
+input:focus,textarea:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(91,91,214,.12)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;cursor:pointer;font-size:15px;padding:8px;border-radius:10px}
+.eye:hover{background:#f1f3ff}
+.helper{font-size:12.2px;color:var(--muted);margin-top:9px;line-height:1.55}
+.helper a{color:var(--brand);font-weight:700;text-decoration:none}
+.status{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:13.2px;font-weight:600;display:none;align-items:center;gap:10px;line-height:1.5}
+.status.show{display:flex}
+.status.load{background:#f1f3ff;color:var(--brand);border:1px solid #dcdfff}
+.status.ok{background:var(--ok-soft);color:#0b7a48;border:1px solid #bfeed7}
+.status.err{background:var(--bad-soft);color:#a5162f;border:1px solid #ffd0d8}
+.spin{width:16px;height:16px;border-radius:50%;border:2.4px solid rgba(91,91,214,.25);border-top-color:var(--brand);animation:sp .7s linear infinite;flex:0 0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.secnote{margin-top:18px;background:#f7f8ff;border:1px dashed #d6daf7;border-radius:14px;padding:13px 15px;font-size:12.4px;color:var(--ink-soft);line-height:1.6}
+
+/* ===== quiz ===== */
+.quizwrap{display:grid;grid-template-columns:236px 1fr;gap:20px;align-items:start}
+.aside{padding:20px;position:sticky;top:20px}
+.aside h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.navgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.navgrid button{aspect-ratio:1;border-radius:11px;border:1.6px solid var(--line);background:#fff;cursor:pointer;
+  font-family:inherit;font-weight:800;font-size:13px;color:var(--ink-soft);transition:.15s}
+.navgrid button:hover{border-color:#c9cffa}
+.navgrid button.filled{background:#e8f0ff;border-color:#bcd3ff;color:#1f5fd0}
+.navgrid button.now{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 10px 18px -12px rgba(91,91,214,.95)}
+.legend{margin-top:14px;font-size:11.8px;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.qcard{padding:32px 34px 28px}
+.qhead{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:8px}
+.qtag{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);
+  padding:6px 12px;border-radius:100px}
+.bobot{font-size:12px;color:var(--muted);font-weight:700}
+.bar{height:8px;background:#eef0fb;border-radius:100px;overflow:hidden;margin:14px 0 22px}
+.bar > i{display:block;height:100%;width:0;border-radius:100px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--brand-3));
+  transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.qnum{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.qtext{font-family:'Lora',Georgia,serif;font-size:19px;line-height:1.62;white-space:pre-wrap;margin:8px 0 18px}
+.qtext.quote{background:#fbfaff;border-left:4px solid var(--brand-2);border-radius:0 14px 14px 0;padding:16px 18px;font-size:17px}
+textarea.answer{min-height:190px;resize:vertical;padding:16px;line-height:1.65;font-size:14.6px;border-radius:16px}
+.metarow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.3px;color:var(--muted);font-weight:600}
+.qfoot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+
+/* ===== review ===== */
+.review{padding:44px 40px;text-align:center}
+.ringwrap{position:relative;width:170px;height:170px;margin:6px auto 22px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#ecedfa;stroke-width:11}
+.ring-fg{fill:none;stroke:url(#grad);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .4s ease}
+.ringtxt{position:absolute;inset:0;display:grid;place-items:center;font-size:38px;font-weight:800;letter-spacing:-1px}
+.ringtxt sub{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0;margin-top:2px}
+.review h2{font-size:26px;letter-spacing:-.5px}
+.review .sub{color:var(--ink-soft);font-size:14px;margin-top:10px}
+.review .nowline{margin-top:20px;font-size:13.4px;font-weight:700;color:var(--brand);min-height:22px}
+.steplist{max-width:520px;margin:24px auto 0;text-align:left;display:flex;flex-direction:column;gap:9px}
+.step{display:flex;gap:11px;align-items:center;font-size:13.2px;color:var(--muted);font-weight:600}
+.step .b{width:22px;height:22px;border-radius:8px;border:1.6px solid var(--line);display:grid;place-items:center;font-size:11px;flex:0 0 auto}
+.step.done{color:var(--ink)}
+.step.done .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.act{color:var(--brand)}
+.step.act .b{border-color:var(--brand);color:var(--brand)}
+
+/* ===== result ===== */
+.heroresult{padding:34px 36px;display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:center}
+.scorebig{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1}
+.heroresult h2{font-size:24px;letter-spacing:-.5px;margin-bottom:10px}
+.heroresult p{font-size:14.2px;color:var(--ink-soft);line-height:1.7}
+.grade{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:12px;font-weight:800;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.tile{padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.tile b{display:block;font-size:24px;letter-spacing:-.6px}
+.tile span{font-size:12px;color:var(--muted);font-weight:700}
+.reslist{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.ritem{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);overflow:hidden}
+.rhead{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;cursor:pointer}
+.rhead .num{flex:0 0 34px;height:34px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px}
+.rhead .t{flex:1}
+.rhead h4{font-size:14.6px;letter-spacing:-.2px;margin-bottom:5px}
+.rhead p{font-size:12.8px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scorebadge{flex:0 0 auto;font-weight:800;font-size:14px;padding:8px 13px;border-radius:11px;min-width:64px;text-align:center}
+.s-hi{background:var(--ok-soft);color:#0b7a48}
+.s-mid{background:var(--warn-soft);color:#96610a}
+.s-low{background:var(--bad-soft);color:#b01c36}
+.rbody{display:none;padding:0 22px 22px;border-top:1px dashed var(--line);margin-top:4px;padding-top:18px}
+.ritem.open .rbody{display:block;animation:fade .3s ease both}
+.blockx{margin-bottom:16px}
+.blockx:last-child{margin-bottom:0}
+.blockx h5{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.box{font-size:13.6px;line-height:1.7;white-space:pre-wrap;background:#fafbff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink-soft)}
+.box.feedback{background:#f4f9ff;border-color:#dbeafe;color:#1e3a8a}
+.box.key{background:#f4fdf6;border-color:#cdf0d9;color:#14603a;font-family:'Lora',Georgia,serif}
+.box.err{background:var(--bad-soft);border-color:#ffd0d8;color:#a5162f;font-weight:600}
+ul.saran{margin:0;padding-left:18px;font-size:13.4px;color:var(--ink-soft);line-height:1.8}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:100px;background:#f1f3ff;color:var(--brand);letter-spacing:.3px}
+
+/* ===== toast ===== */
+.toasts{position:fixed;top:18px;right:18px;z-index:200;display:flex;flex-direction:column;gap:10px;max-width:min(92vw,380px)}
+.toast{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+  box-shadow:0 26px 50px -24px rgba(10,15,50,.6);animation:slide .35s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.toast.out{animation:slideout .35s ease both}
+@keyframes slideout{to{opacity:0;transform:translateX(40px)}}
+.toast .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
+.toast h6{font-size:13.4px;letter-spacing:0;margin-bottom:3px}
+.toast p{font-size:12.4px;color:var(--ink-soft);line-height:1.55;word-break:break-word}
+.toast.ok .ic{background:var(--ok-soft);color:#0b7a48}
+.toast.err .ic{background:var(--bad-soft);color:#b01c36}
+.toast.info .ic{background:var(--brand-soft);color:var(--brand)}
+
+/* ===== misc ===== */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:150}
+@media (max-width:900px){
+  .quizwrap{grid-template-columns:1fr}
+  .aside{position:static}
+  .heroresult{grid-template-columns:1fr;text-align:center}
+  .ringwrap{margin:0 auto 18px}
+  .grid3,.q-preview,.tiles{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:18px 14px 60px}
+  .hero{padding:30px 22px 26px}
+  .hero-figure{font-size:100px;right:10px}
+  .grid3,.q-preview,.tiles{grid-template-columns:1fr}
+  .prov{grid-template-columns:1fr}
+  .qcard{padding:22px 20px}
+  .review{padding:30px 22px}
+  .rhead{padding:16px}
+  .modal-head,.modal-body{padding-left:18px;padding-right:18px}
+}
+@media print{
+  .bg,.topbar,.actions,.hintbar,#btnBackHome,#btnPrint,.keychip,.toasts{display:none!important}
+  body{background:#fff}
+  .card,.ritem,.tile,.heroresult{box-shadow:none;border-color:#ddd}
+  .rbody{display:block!important}
+}
+</style>
 </head>
-<body class="min-h-screen text-gray-800 flex items-center justify-center p-4">
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
-    <!-- Container Utama -->
-    <div id="app-container" class="glass-panel shadow-2xl rounded-2xl w-full max-w-4xl overflow-hidden relative min-h-[500px] flex flex-col">
-        
-        <!-- Header -->
-        <div class="bg-indigo-600 text-white p-6 text-center shadow-md relative">
-            <h1 class="text-2xl font-bold tracking-wide">Kuis Bahasa Indonesia</h1>
-            <p class="text-indigo-200 mt-1">Materi: Teks Anekdot (Kelas 10)</p>
-        </div>
+<div class="wrap">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">📖</div>
+      <div>Anekdot Master<small>Kuis Essay • Bahasa Indonesia Kelas 10</small></div>
+    </div>
+    <div class="keychip" id="keyChip" title="Klik untuk mengatur API key">
+      <span class="dot"></span><span id="keyChipText">API Key belum diatur</span>
+    </div>
+  </div>
 
-        <!-- LAYAR 1: START & SETUP -->
-        <div id="screen-setup" class="p-8 flex flex-col items-center justify-center flex-grow fade-in text-center">
-            <div class="mb-8">
-                <i class="fas fa-book-open text-6xl text-indigo-500 mb-4"></i>
-                <h2 class="text-xl font-semibold text-gray-700">Persiapan Kuis Essay</h2>
-                <p class="text-gray-500 max-w-md mx-auto mt-2">Kuis ini terdiri dari 10 soal essay. Jawaban kamu akan dievaluasi secara otomatis oleh AI berdasarkan kesesuaian makna.</p>
-            </div>
-
-            <div class="space-y-4 w-full max-w-sm">
-                <button onclick="openApiModal()" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-4 border border-gray-300 rounded-lg shadow-sm transition flex justify-between items-center">
-                    <span><i class="fas fa-key text-yellow-500 mr-2"></i> Set APIKEY (Wajib)</span>
-                    <i class="fas fa-chevron-right text-sm text-gray-400"></i>
-                </button>
-                <button id="btn-start-quiz" onclick="startQuiz()" disabled class="w-full bg-indigo-300 text-white font-bold py-3 px-4 rounded-lg shadow cursor-not-allowed transition flex justify-center items-center">
-                    <i class="fas fa-play mr-2"></i> Start Quiz
-                </button>
-            </div>
-            <p id="setup-status" class="mt-4 text-sm text-red-500 font-medium">Silakan atur API Key terlebih dahulu.</p>
-        </div>
-
-        <!-- MODAL API KEY -->
-        <div id="api-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-            <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md fade-in">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-lg font-bold">Pengaturan AI</h3>
-                    <button onclick="closeApiModal()" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
-                </div>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Pilih Provider AI</label>
-                    <select id="api-provider" class="w-full border-gray-300 border rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
-                        <option value="gemini">Google Gemini</option>
-                        <option value="openai">OpenAI (ChatGPT)</option>
-                        <option value="anthropic">Anthropic (Claude)</option>
-                    </select>
-                </div>
-                <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Masukkan API Key</label>
-                    <input type="password" id="api-key-input" placeholder="sk-..." class="w-full border-gray-300 border rounded-lg p-2.5 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
-                </div>
-                
-                <div id="api-toast" class="hidden w-full text-center p-2 mb-4 rounded text-sm font-bold"></div>
-
-                <div class="flex space-x-3">
-                    <button id="btn-save-api" onclick="testAndSaveAPI()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition">
-                        Test & Save
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- LAYAR 2: KUIS -->
-        <div id="screen-quiz" class="hidden flex-col h-full fade-in flex-grow">
-            <div class="flex-grow overflow-y-auto p-6 bg-gray-50 h-[60vh]" id="quiz-container">
-                <!-- Pertanyaan akan di-render di sini -->
-            </div>
-            <div class="p-4 border-t border-gray-200 bg-white flex justify-between items-center shadow-lg">
-                <span class="text-sm text-gray-500 font-medium" id="question-tracker">10 Pertanyaan</span>
-                <button onclick="submitQuiz()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition shadow-md">
-                    Submit Jawaban <i class="fas fa-paper-plane ml-1"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- LAYAR 3: LOADING -->
-        <div id="screen-loading" class="hidden flex-col items-center justify-center flex-grow fade-in p-8">
-            <div class="w-24 h-24 mb-6 relative">
-                <div class="absolute inset-0 rounded-full border-4 border-gray-200"></div>
-                <div class="absolute inset-0 rounded-full border-4 border-indigo-600 border-t-transparent animate-spin"></div>
-                <i class="fas fa-robot absolute inset-0 flex items-center justify-center text-2xl text-indigo-600"></i>
-            </div>
-            <h2 class="text-xl font-bold text-gray-800 mb-2">Menganalisis Jawaban...</h2>
-            <div class="w-full max-w-md bg-gray-200 rounded-full h-4 mb-2 overflow-hidden shadow-inner">
-                <div id="progress-bar" class="bg-indigo-600 h-4 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-            <p id="progress-text" class="text-indigo-700 font-semibold">Reviewing Your Answer... (0%)</p>
-            <p class="text-xs text-gray-500 mt-4 text-center">AI sedang membandingkan jawaban kamu dengan pedoman kriteria secara semantik.</p>
-        </div>
-
-        <!-- LAYAR 4: HASIL -->
-        <div id="screen-result" class="hidden flex-col h-full fade-in flex-grow">
-            <div class="bg-green-50 border-b border-green-200 p-6 text-center">
-                <h2 class="text-3xl font-bold text-green-700 mb-2">Nilai Kamu: <span id="final-score">0</span>/100</h2>
-                <p class="text-green-600">Evaluasi selesai! Berikut adalah rincian koreksi dari AI.</p>
-            </div>
-            <div class="flex-grow overflow-y-auto p-6 bg-white" id="result-container">
-                <!-- Hasil di-render di sini -->
-            </div>
-            <div class="p-4 border-t border-gray-200 bg-gray-50 text-center">
-                <button onclick="location.reload()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition">
-                    Kembali ke Beranda
-                </button>
-            </div>
-        </div>
-
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="pill">✨ 10 Soal Essay + Penilaian AI</span>
+      <h1>Teks Anekdot: Uji Pemahamanmu</h1>
+      <p>Kerjakan 10 soal essay tentang <b>teks anekdot</b> — mulai dari pengertian, ciri, struktur, kaidah kebahasaan, hingga membuat teks anekdot orisinal dan rancangan komik. Jawabanmu akan dikoreksi otomatis oleh AI (Gemini / OpenAI / Anthropic) lengkap dengan skor, ulasan, dan kunci jawaban.</p>
+      <div class="meta">
+        <span>📝 10 soal essay</span>
+        <span>⏱️ Tanpa batas waktu</span>
+        <span>🤖 Koreksi otomatis</span>
+        <span>💯 Skor 0–100</span>
+      </div>
+      <div class="actions on-hero">
+        <button class="btn btn-dark" id="btnStartTop" disabled>🚀 Start Quiz</button>
+        <button class="btn btn-ghost" id="btnSetKeyTop">🔑 Set API Key</button>
+      </div>
+      <div class="hero-figure">🗒️</div>
     </div>
 
-    <script>
-        // Data Pertanyaan dan Referensi Jawaban (Absolut)
-        const quizData = [
-            {
-                q: "Apa yang dimaksud dengan teks anekdot? Sebutkan dua unsur utama yang terkandung di dalamnya!",
-                ref: "Teks anekdot adalah cerita singkat yang lucu atau menghibur dan mengandung kritik atau sindiran. Dua unsur utamanya adalah humor/kelucuan dan kritik/sindiran."
-            },
-            {
-                q: "Sebutkan minimal empat ciri-ciri teks anekdot!",
-                ref: "Bersifat lucu atau menghibur, mengandung kritik atau sindiran, membahas masalah atau kejadian sosial, dan ceritanya singkat dan menarik."
-            },
-            {
-                q: "Jelaskan perbedaan antara cerita lucu biasa dengan teks anekdot dan berikan contoh sederhana!",
-                ref: "Cerita lucu biasa bertujuan hanya untuk menghibur, sedangkan teks anekdot bertujuan untuk menghibur sekaligus menyampaikan pesan kritik atau sindiran."
-            },
-            {
-                q: "Sebutkan lima struktur teks anekdot secara berurutan dan jelaskan fungsi masing-masing!",
-                ref: "1. Abstraksi: gambaran umum cerita. 2. Orientasi: pengenalan tokoh, waktu, tempat, situasi. 3. Krisis: munculnya masalah/kejadian utama. 4. Reaksi: tanggapan terhadap masalah. 5. Koda: bagian penutup/pesan cerita."
-            },
-            {
-                q: "Perhatikan teks anekdot berikut!\nSuatu hari, seorang siswa mengeluh karena Wi-Fi sekolah sangat lambat. Ia bertanya kepada gurunya, “Pak, kenapa Wi-Fi sekolah lambat sekali?” Guru menjawab, “Mungkin Wi-Fi-nya sedang belajar bersabar.” Siswa itu tertawa dan kembali menunggu internet terbuka.\n\nTentukan bagian abstraksi, orientasi, krisis, reaksi, dan koda dari teks tersebut!",
-                ref: "Abstraksi: Seorang siswa mengalami masalah dengan Wi-Fi sekolah. Orientasi: Siswa menggunakan Wi-Fi sekolah yang lambat. Krisis: Siswa bertanya kepada guru mengapa Wi-Fi lambat. Reaksi: Guru menjawab bahwa Wi-Fi sedang belajar bersabar. Koda: Siswa tertawa dan kembali menunggu internet terbuka."
-            },
-            {
-                q: "Sebutkan kaidah kebahasaan yang digunakan dalam teks anekdot dan berikan buktinya dari sebuah teks anekdot!",
-                ref: "Kaidah kebahasaan: Kalimat langsung/dialog, kata kerja, keterangan waktu, kata penghubung, bahasa humor/sindiran. (Contoh menyesuaikan)."
-            },
-            {
-                q: "Mengapa kritik sosial melalui sindiran dalam teks anekdot lebih mudah diterima dibandingkan kritik yang disampaikan secara langsung?",
-                ref: "Karena sindiran disampaikan dengan cara yang lucu dan santai, sehingga kritik tidak terasa terlalu menyerang/ofensif dan audiens lebih mudah menerima pesannya."
-            },
-            {
-                q: "Pilihlah sebuah teks anekdot, kemudian analisis berdasarkan struktur teks anekdot dan minimal tiga kaidah kebahasaannya!",
-                ref: "(Evaluasi kebenaran analisis struktur: Orientasi, Krisis, Reaksi, Koda, serta kaidah seperti kalimat langsung, kata kerja, penghubung berdasarkan teks yang dibuat/diberikan siswa)."
-            },
-            {
-                q: "Buatlah sebuah teks anekdot orisinal yang memiliki struktur lengkap dan mengandung kritik sosial yang disampaikan secara santun!",
-                ref: "(Evaluasi: Memiliki judul, cerita lucu, sindiran sosial yang santun, serta urutan abstraksi hingga koda)."
-            },
-            {
-                q: "Ubahlah teks anekdot yang telah kamu buat menjadi rancangan komik minimal 4 panel! Sertakan adegan, dialog, dan ekspresi tokoh.",
-                ref: "(Evaluasi: Harus ada rancangan minimal 4 panel. Setiap panel mendeskripsikan adegan visual, dialog tokoh, dan ekspresi yang relevan dengan cerita anekdot sebelumnya)."
-            }
-        ];
+    <div class="grid3">
+      <div class="mini">
+        <div class="ico">🔑</div>
+        <h4>1. Atur API Key (wajib)</h4>
+        <p>Pilih penyedia AI (Gemini, OpenAI, atau Anthropic), tempel API key, lalu sistem akan <b>menguji otomatis</b> apakah key tersebut bekerja.</p>
+      </div>
+      <div class="mini">
+        <div class="ico">✍️</div>
+        <h4>2. Jawab 10 soal essay</h4>
+        <p>Ketik jawabanmu di setiap kotak. Navigasi soal bebas, jawaban tersimpan selama sesi berlangsung.</p>
+      </div>
+      <div class="mini">
+        <div class="ico">🤖</div>
+        <h4>3. AI mengoreksi</h4>
+        <p>Tunggu proses <i>“Reviewing Your Answer…”</i> dengan progres persen. Hasilnya berupa skor, ulasan, saran, dan kunci jawaban.</p>
+      </div>
+    </div>
 
-        // State variables
-        let appState = {
-            provider: '',
-            apiKey: '',
-            isValid: false
-        };
+    <div class="hintbar">
+      <span>⚠️</span>
+      <div><b>API key bersifat wajib.</b> Tombol <b>Start Quiz</b> baru aktif setelah kamu menyimpan API key yang sudah lolos uji. Key hanya disimpan di memori browser (tidak dikirim ke server mana pun selain penyedia AI yang kamu pilih), dan akan hilang saat halaman ditutup atau di-refresh.</div>
+    </div>
 
-        // UI Functions
-        function openApiModal() { document.getElementById('api-modal').classList.remove('hidden'); document.getElementById('api-modal').classList.add('flex'); }
-        function closeApiModal() { document.getElementById('api-modal').classList.add('hidden'); document.getElementById('api-modal').classList.remove('flex'); }
-        
-        function showToast(message, type) {
-            const toast = document.getElementById('api-toast');
-            toast.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700', 'bg-blue-100', 'text-blue-700');
-            toast.textContent = message;
-            if (type === 'success') toast.classList.add('bg-green-100', 'text-green-700');
-            else if (type === 'error') toast.classList.add('bg-red-100', 'text-red-700');
-            else toast.classList.add('bg-blue-100', 'text-blue-700');
-        }
+    <div class="section-title">Daftar Soal</div>
+    <div class="q-preview" id="qPreview"></div>
+  </section>
 
-        async function testAndSaveAPI() {
-            const provider = document.getElementById('api-provider').value;
-            const key = document.getElementById('api-key-input').value.trim();
-            const btn = document.getElementById('btn-save-api');
-            
-            if (!key) {
-                showToast('API Key tidak boleh kosong!', 'error');
-                return;
-            }
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screen-quiz">
+    <div class="quizwrap">
+      <aside class="card aside">
+        <h4>Navigasi Soal</h4>
+        <div class="navgrid" id="navGrid"></div>
+        <div class="legend">
+          <div><i style="background:#e8f0ff;border:1px solid #bcd3ff"></i>Sudah dijawab</div>
+          <div><i style="background:linear-gradient(135deg,#5b5bd6,#8b5cf6)"></i>Soal aktif</div>
+          <div><i style="background:#fff;border:1px solid #e6e9f7"></i>Belum dijawab</div>
+        </div>
+        <button class="btn btn-soft block sm" id="btnFinishSide" style="margin-top:16px">✅ Selesai &amp; Nilai</button>
+        <button class="btn btn-ghost block sm" id="btnQuit" style="margin-top:8px">Keluar</button>
+      </aside>
 
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing...';
-            showToast('Menguji API Key...', 'info');
+      <div class="card qcard">
+        <div class="qhead">
+          <span class="qtag" id="qTag">Soal 1</span>
+          <span class="bobot" id="qBobot">Bobot 8 poin</span>
+        </div>
+        <div class="bar"><i id="quizBar"></i></div>
+        <div class="qnum" id="qKicker">SOAL 1 DARI 10</div>
+        <div class="qtext" id="qText"></div>
+        <textarea class="answer" id="answerBox" placeholder="Tulis jawabanmu di sini… (jelas, runtut, dan gunakan istilah yang tepat)"></textarea>
+        <div class="metarow">
+          <span id="charCount">0 karakter</span>
+          <span id="savedHint">Jawaban otomatis tersimpan</span>
+        </div>
+        <div class="qfoot">
+          <button class="btn btn-ghost" id="btnPrev">← Sebelumnya</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-soft" id="btnClear">Hapus Jawaban</button>
+            <button class="btn btn-primary" id="btnNext">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            let isSuccess = false;
+  <!-- ============ REVIEW ============ -->
+  <section class="screen" id="screen-review">
+    <div class="card review">
+      <div class="ringwrap">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5b5bd6"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="85" cy="85" r="72"></circle>
+          <circle class="ring-fg" id="reviewRing" cx="85" cy="85" r="72" stroke-dasharray="452.4" stroke-dashoffset="452.4"></circle>
+        </svg>
+        <div class="ringtxt"><div><span id="reviewPct">0</span>%<sub>selesai</sub></div></div>
+      </div>
+      <h2 id="reviewTitle">Reviewing Your Answer... (0%)</h2>
+      <p class="sub">AI sedang memeriksa jawabanmu satu per satu. Mohon jangan tutup atau me-refresh halaman ini.</p>
+      <div class="nowline" id="reviewNow">Menyiapkan sesi penilaian…</div>
+      <div class="steplist" id="reviewSteps"></div>
+    </div>
+  </section>
 
-            try {
-                if (provider === 'gemini') {
-                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: "Hai" }] }] })
-                    });
-                    isSuccess = res.ok;
-                } else if (provider === 'openai') {
-                    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
-                        body: JSON.stringify({ model: "gpt-3.5-turbo", messages: [{ role: "user", content: "Hai" }], max_tokens: 5 })
-                    });
-                    isSuccess = res.ok;
-                } else if (provider === 'anthropic') {
-                    const res = await fetch('https://api.anthropic.com/v1/messages', {
-                        method: 'POST',
-                        headers: { 
-                            'Content-Type': 'application/json', 
-                            'x-api-key': key, 
-                            'anthropic-version': '2023-06-01',
-                            'anthropic-dangerous-direct-browser-access': 'true'
-                        },
-                        body: JSON.stringify({ model: "claude-3-haiku-20240307", max_tokens: 5, messages: [{ role: "user", content: "Hai" }] })
-                    });
-                    isSuccess = res.ok;
-                }
-            } catch (err) {
-                isSuccess = false;
-            }
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result">
+    <div class="card heroresult" id="resultHero">
+      <div class="ringwrap" style="margin:0 auto">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle class="ring-bg" cx="85" cy="85" r="72"></circle>
+          <circle class="ring-fg" id="scoreRing" cx="85" cy="85" r="72" stroke-dasharray="452.4" stroke-dashoffset="452.4"></circle>
+        </svg>
+        <div class="ringtxt"><div><span class="scorebig" id="finalScore">0</span><sub>dari 100</sub></div></div>
+      </div>
+      <div>
+        <h2 id="resultTitle">Hasil Penilaian</h2>
+        <p id="resultDesc"></p>
+        <div class="grade" id="gradeBadge">—</div>
+        <div class="tags" id="resultTags"></div>
+      </div>
+    </div>
 
-            btn.disabled = false;
-            btn.innerHTML = 'Test & Save';
+    <div class="tiles" id="statTiles"></div>
 
-            if (isSuccess) {
-                showToast('APIKEY BEKERJA', 'success');
-                appState.provider = provider;
-                appState.apiKey = key;
-                appState.isValid = true;
-                
-                // Update UI state
-                document.getElementById('btn-start-quiz').disabled = false;
-                document.getElementById('btn-start-quiz').classList.remove('bg-indigo-300', 'cursor-not-allowed');
-                document.getElementById('btn-start-quiz').classList.add('bg-indigo-600', 'hover:bg-indigo-700', 'cursor-pointer');
-                document.getElementById('setup-status').textContent = 'API Key berhasil disimpan. Kamu bisa memulai kuis.';
-                document.getElementById('setup-status').classList.replace('text-red-500', 'text-green-600');
-                
-                setTimeout(() => { closeApiModal(); }, 1000);
-            } else {
-                showToast('APIKEY TIDAK BEKERJA', 'error');
-                appState.isValid = false;
-            }
-        }
+    <div class="actions">
+      <button class="btn btn-primary" id="btnRetryFailed" style="display:none">🔁 Nilai Ulang Soal yang Gagal</button>
+      <button class="btn btn-dark" id="btnRestart">↻ Ulangi Kuis</button>
+      <button class="btn btn-ghost" id="btnDownload">⬇️ Unduh Hasil (.txt)</button>
+      <button class="btn btn-ghost" id="btnPrint">🖨️ Cetak / Simpan PDF</button>
+      <button class="btn btn-ghost" id="btnBackHome">← Ke Beranda</button>
+    </div>
 
-        function startQuiz() {
-            if (!appState.isValid) return;
-            document.getElementById('screen-setup').classList.add('hidden');
-            document.getElementById('screen-quiz').classList.remove('hidden');
-            document.getElementById('screen-quiz').classList.add('flex');
-            renderQuestions();
-        }
+    <div class="section-title">Rincian Per Soal</div>
+    <div class="reslist" id="resList"></div>
+  </section>
+</div>
 
-        function renderQuestions() {
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = '';
-            quizData.forEach((item, index) => {
-                const qDiv = document.createElement('div');
-                qDiv.className = 'mb-8 bg-white p-5 rounded-xl shadow-sm border border-gray-100';
-                qDiv.innerHTML = `
-                    <h3 class="font-bold text-gray-800 mb-2"><span class="text-indigo-600">Soal ${index + 1}.</span> ${item.q.replace(/\n/g, '<br>')}</h3>
-                    <textarea id="answer-${index}" class="w-full border border-gray-300 rounded-lg p-3 h-28 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none resize-none transition" placeholder="Ketik jawabanmu di sini..."></textarea>
-                `;
-                container.appendChild(qDiv);
-            });
-        }
+<!-- ============ MODAL API KEY ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3>🔑 Atur API Key</h3>
+        <p>Pilih penyedia AI, tempel API key-mu, lalu simpan. Sistem akan menguji key secara otomatis sebelum mengizinkan kuis dimulai.</p>
+      </div>
+      <button class="xbtn" id="btnCloseModal" aria-label="Tutup">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="label">1. Pilih penyedia AI</p>
+      <div class="prov" id="provList">
+        <button data-prov="gemini"><span class="tick">✅</span><span class="g">✦</span>Google Gemini</button>
+        <button data-prov="openai"><span class="tick">✅</span><span class="g">◎</span>OpenAI</button>
+        <button data-prov="anthropic"><span class="tick">✅</span><span class="g">✳</span>Anthropic</button>
+      </div>
 
-        async function submitQuiz() {
-            // Kumpulkan jawaban
-            const studentAnswers = [];
-            let allAnswered = true;
-            for (let i = 0; i < quizData.length; i++) {
-                const val = document.getElementById(`answer-${i}`).value.trim();
-                studentAnswers.push({
-                    question: quizData[i].q,
-                    reference: quizData[i].ref,
-                    student_answer: val
-                });
-                if (!val) allAnswered = false;
-            }
+      <p class="label" style="margin-top:22px">2. Tempel API key</p>
+      <div class="field">
+        <input type="password" id="keyInput" placeholder="Tempel API key di sini…" autocomplete="off" spellcheck="false">
+        <button class="eye" id="btnEye" title="Tampilkan / sembunyikan">👁️</button>
+      </div>
+      <p class="helper" id="keyHelper"></p>
 
-            if (!allAnswered) {
-                if(!confirm("Beberapa soal belum dijawab. Yakin ingin mengumpulkan?")) return;
-            }
+      <div class="status" id="keyStatus"></div>
 
-            // Pindah layar ke loading
-            document.getElementById('screen-quiz').classList.add('hidden');
-            document.getElementById('screen-quiz').classList.remove('flex');
-            document.getElementById('screen-loading').classList.remove('hidden');
-            document.getElementById('screen-loading').classList.add('flex');
+      <button class="btn btn-primary block" id="btnTestSave" style="margin-top:18px">🔎 Tes &amp; Simpan API Key</button>
+      <button class="btn btn-ghost block sm" id="btnRemoveKey" style="margin-top:10px">🗑️ Hapus API Key</button>
 
-            // Simulasi Progress Bar
-            let progress = 0;
-            const progressEl = document.getElementById('progress-bar');
-            const progressText = document.getElementById('progress-text');
-            const interval = setInterval(() => {
-                if (progress < 90) {
-                    progress += Math.floor(Math.random() * 5) + 1;
-                    if(progress > 90) progress = 90;
-                    progressEl.style.width = `${progress}%`;
-                    progressText.textContent = `Reviewing Your Answer... (${progress}%)`;
-                }
-            }, 500);
+      <div class="secnote">
+        🔐 <b>Catatan keamanan:</b> API key hanya disimpan di memori browser ini dan dikirim langsung dari browsermu ke penyedia AI (tanpa perantara). Jangan bagikan key-mu kepada orang lain, dan tutup halaman ini setelah selesai digunakan.
+      </div>
+    </div>
+  </div>
+</div>
 
-            // Fetch ke AI
-            const prompt = `Anda adalah Guru Bahasa Indonesia yang sedang mengoreksi ujian essay teks anekdot kelas 10. 
-Berikut adalah 10 soal, referensi jawaban yang benar, dan jawaban siswa.
-Tugas Anda:
-1. Evaluasi jawaban siswa secara semantik (tidak harus persis kata-katanya, yang penting maknanya sama/benar).
-2. Berikan skor (0, 5, atau 10) per soal. Total skor maksimal adalah 100.
-3. Berikan komentar singkat per soal.
-4. Anda WAJIB merespons HANYA dalam format JSON valid tanpa teks markdown lain.
+<div class="toasts" id="toasts"></div>
 
-Format JSON yang diwajibkan:
-{
-  "total_score": 85,
-  "evaluations": [
-    {
-      "question_number": 1,
-      "score": 10,
-      "status": "Benar", 
-      "feedback": "Jawaban sangat tepat."
+<script>
+/* ============================================================
+   ANEKDOT MASTER — Kuis Essay Bahasa Indonesia Kelas 10
+   ============================================================ */
+
+/* ---------- 1. DATA SOAL + KUNCI JAWABAN (RUBRIK ACUAN) ---------- */
+const QUESTIONS = [
+  {
+    no: 1,
+    topik: "Pengertian teks anekdot",
+    bobot: 8,
+    teks: "Apa yang dimaksud dengan teks anekdot? Sebutkan dua unsur utama yang terkandung di dalamnya!",
+    poin: [
+      "Menyebut teks anekdot = cerita singkat yang lucu/menghibur",
+      "Menyebut mengandung kritik / sindiran / pesan moral",
+      "Dua unsur utama: (1) humor/kelucuan, (2) kritik/sindiran"
+    ],
+    kunci: "Teks anekdot adalah cerita singkat yang lucu atau menghibur dan mengandung kritik atau sindiran. Dua unsur utamanya adalah (1) humor/kelucuan dan (2) kritik/sindiran."
+  },
+  {
+    no: 2,
+    topik: "Ciri-ciri teks anekdot",
+    bobot: 8,
+    teks: "Sebutkan minimal empat ciri-ciri teks anekdot!",
+    poin: [
+      "Bersifat lucu atau menghibur",
+      "Mengandung kritik atau sindiran",
+      "Membahas masalah sosial / kejadian nyata yang diangkat",
+      "Ceritanya singkat dan menarik",
+      "Tambahan lain: berdasarkan kisah nyata/fiktif yang mirip kenyataan, tokohnya penting/terkenal, memiliki struktur tertentu, memakai bahasa yang santai/humor"
+    ],
+    kunci: "1) Bersifat lucu atau menghibur.\n2) Mengandung kritik atau sindiran.\n3) Membahas masalah atau kejadian sosial di masyarakat.\n4) Ceritanya singkat dan menarik.\n5) (Tambahan) Sering diangkat dari kisah nyata atau hal yang mirip kenyataan, serta tokohnya bisa orang penting/terkenal.\n\nCatatan penilaian: siswa cukup menyebut minimal 4 ciri; jika hanya 3 ciri skor maksimal sekitar 70; jika kurang dari 3 skor maksimal 50."
+  },
+  {
+    no: 3,
+    topik: "Perbedaan cerita lucu vs anekdot",
+    bobot: 8,
+    teks: "Jelaskan perbedaan antara cerita lucu biasa dengan teks anekdot dan berikan contoh sederhana!",
+    poin: [
+      "Cerita lucu biasa: tujuannya hanya menghibur/membuat tertawa",
+      "Teks anekdot: menghibur sekaligus menyampaikan kritik/sindiran/pesan",
+      "Menyertakan contoh sederhana yang relevan",
+      "Contoh yang diharapkan kurang lebih: cerita tentang Wi-Fi sekolah lambat yang dikomentari guru dengan kalimat lucu — mengejek sekaligus menyindir fasilitas sekolah"
+    ],
+    kunci: "Cerita lucu biasa bertujuan untuk menghibur, sedangkan teks anekdot bertujuan untuk menghibur sekaligus menyampaikan kritik atau sindiran.\n\nContoh sederhana: Cerita tentang siswa yang mengeluh Wi-Fi sekolah lambat, lalu gurunya menjawab “Mungkin Wi-Fi-nya sedang belajar bersabar.” Cerita itu lucu, tetapi sekaligus menyindir lambatnya fasilitas internet di sekolah. Inilah anekdot. Bandingkan dengan cerita lucu biasa yang hanya berisi tingkah jenaka tanpa sindiran."
+  },
+  {
+    no: 4,
+    topik: "Struktur teks anekdot",
+    bobot: 12,
+    teks: "Sebutkan lima struktur teks anekdot secara berurutan dan jelaskan fungsi masing-masing!",
+    poin: [
+      "Abstraksi — gambaran umum cerita / pembuka (sering berbentuk pertanyaan)",
+      "Orientasi — pengenalan tokoh, waktu, tempat, atau situasi",
+      "Krisis — munculnya masalah atau kejadian utama (puncak/konflik)",
+      "Reaksi — tanggapan tokoh terhadap masalah/krisis",
+      "Koda — penutup / kesimpulan / pesan cerita",
+      "Urutan kelima struktur harus benar"
+    ],
+    kunci: "Struktur teks anekdot secara berurutan:\n1) Abstraksi: gambaran umum cerita — pembuka yang memberi gambaran tentang isi cerita.\n2) Orientasi: pengenalan tokoh, waktu, tempat, atau situasi yang melatarbelakangi cerita.\n3) Krisis: munculnya masalah atau kejadian utama yang menimbulkan kelucuan/konflik.\n4) Reaksi: tanggapan atau penyelesaian tokoh terhadap masalah (krisis).\n5) Koda: bagian penutup yang berisi kesimpulan atau pesan cerita.\n\nCatatan: urutan salah atau fungsi tidak dijelaskan mengurangi nilai."
+  },
+  {
+    no: 5,
+    topik: "Menentukan struktur pada teks anekdot",
+    bobot: 12,
+    teks: "Perhatikan teks anekdot berikut!\n\n“Suatu hari, seorang siswa mengeluh karena Wi-Fi sekolah sangat lambat. Ia bertanya kepada gurunya, ‘Pak, kenapa Wi-Fi sekolah lambat sekali?’ Guru menjawab, ‘Mungkin Wi-Fi-nya sedang belajar bersabar.’ Siswa itu tertawa dan kembali menunggu internet terbuka.”\n\nTentukan bagian abstraksi, orientasi, krisis, reaksi, dan koda dari teks tersebut!",
+    poin: [
+      "Abstraksi — gambaran umum: siswa mengalami masalah dengan Wi-Fi sekolah yang lambat",
+      "Orientasi — pengenalan situasi: siswa menggunakan/menunggu Wi-Fi sekolah yang lambat",
+      "Krisis — siswa bertanya kepada guru mengapa Wi-Fi sekolah lambat",
+      "Reaksi — guru menjawab bahwa Wi-Fi-nya sedang belajar bersabar",
+      "Koda — siswa tertawa dan kembali menunggu internet terbuka",
+      "Kelima bagian harus diidentifikasi dengan tepat dan sesuai kutipan teks"
+    ],
+    kunci: "Abstraksi: Seorang siswa mengalami masalah dengan Wi-Fi sekolah yang lambat (gambaran umum cerita).\nOrientasi: Siswa menggunakan/menunggu Wi-Fi sekolah yang lambat — situasi awal cerita diperkenalkan.\nKrisis: Siswa bertanya kepada guru mengapa Wi-Fi sekolah sangat lambat.\nReaksi: Guru menjawab bahwa Wi-Fi-nya “sedang belajar bersabar”.\nKoda: Siswa tertawa dan kembali menunggu internet terbuka (penutup cerita).\n\nCatatan: setiap bagian yang benar dan beralasan sekitar 20% dari skor soal ini."
+  },
+  {
+    no: 6,
+    topik: "Kaidah kebahasaan teks anekdot",
+    bobot: 10,
+    teks: "Sebutkan kaidah kebahasaan yang digunakan dalam teks anekdot dan berikan buktinya dari sebuah teks anekdot!",
+    poin: [
+      "Menggunakan kalimat langsung / dialog (bukti: “Pak, kenapa Wi-Fi sekolah lambat sekali?”)",
+      "Menggunakan kata kerja (bukti: bertanya, menjawab, mengeluh, tertawa)",
+      "Menggunakan keterangan waktu (bukti: suatu hari, siang itu, kemudian)",
+      "Menggunakan kata penghubung/konjungsi (bukti: karena, lalu, kemudian, jadi)",
+      "Menggunakan bahasa humor/sindiran (bukti: “Mungkin Wi-Fi-nya sedang belajar bersabar.”)",
+      "Menyebutkan bukti/kutipan, bukan hanya menyebutkan jenis kaidahnya"
+    ],
+    kunci: "Kaidah kebahasaan teks anekdot + bukti (contoh dari teks tentang Wi-Fi sekolah):\n1) Kalimat langsung/dialog → “Pak, kenapa Wi-Fi sekolah lambat sekali?”\n2) Kata kerja → “mengeluh”, “bertanya”, “menjawab”, “tertawa”.\n3) Keterangan waktu → “Suatu hari”.\n4) Kata penghubung/konjungsi → “karena”, “dan”.\n5) Bahasa humor/sindiran → “Mungkin Wi-Fi-nya sedang belajar bersabar.”\n6) (Tambahan) Kalimat berita/langsung bercampur, sering memakai konjungsi temporal seperti “kemudian”, “lalu”.\n\nCatatan: nilai lebih tinggi jika bukti kutipan disertakan untuk setiap kaidah."
+  },
+  {
+    no: 7,
+    topik: "Fungsi kritik sosial via sindiran",
+    bobot: 8,
+    teks: "Mengapa kritik sosial melalui sindiran dalam teks anekdot lebih mudah diterima dibandingkan kritik yang disampaikan secara langsung?",
+    poin: [
+      "Sindiran disampaikan dengan cara lucu dan santai sehingga tidak menyinggung/menyerang perasaan",
+      "Pesan tersampaikan tanpa membuat orang lain merasa disalahkan secara terbuka (tidak menggurui)",
+      "Membangun kesadaran pembaca untuk merenung sendiri (refleksi) sehingga perubahan lebih diterima",
+      "Mengurangi konflik/perasaan tersinggung dan bisa menghindari ketegangan sosial",
+      "Pembaca tidak merasa digurui sehingga kritik lebih mudah dicerna"
+    ],
+    kunci: "Karena sindiran disampaikan dengan cara yang lucu dan santai, sehingga kritik tidak terasa terlalu menyerang dan lebih mudah diterima oleh pembaca. Selain itu, pembaca tidak merasa digurui secara langsung, sehingga mereka terdorong untuk merenung dan sadar sendiri terhadap masalah tersebut. Dengan begitu, kritik dapat tersampaikan tanpa menimbulkan konflik atau rasa tersinggung."
+  },
+  {
+    no: 8,
+    topik: "Analisis teks anekdot (struktur + kaidah)",
+    bobot: 12,
+    teks: "Pilihlah sebuah teks anekdot, kemudian analisis berdasarkan struktur teks anekdot dan minimal tiga kaidah kebahasaannya!",
+    poin: [
+      "Menyajikan/memilih sebuah teks anekdot (boleh menuliskan kembali teks pilihannya)",
+      "Menganalisis struktur: abstraksi, orientasi, krisis, reaksi, koda",
+      "Menganalisis minimal 3 kaidah kebahasaan beserta bukti/kutipannya",
+      "Analisis harus konsisten dengan teks yang dipilih",
+      "Contoh acuan: teks tentang siswa yang bertanya tentang tugas; orientasi: siswa bertanya tentang tugas; krisis: siswa mempertanyakan kewajiban mengumpulkan tugas tepat waktu; reaksi: guru menjawab itu melatih disiplin; koda: siswa menyindir guru agar disiplin mengoreksi tugas"
+    ],
+    kunci: "Contoh jawaban acuan:\nTeks pilihan: percakapan siswa dan guru tentang pengumpulan tugas.\n\nStruktur:\n- Abstraksi: gambaran umum tentang siswa yang lelah mengerjakan tugas.\n- Orientasi: Siswa bertanya kepada guru tentang tugas.\n- Krisis: Siswa mempertanyakan kewajiban mengumpulkan tugas tepat waktu.\n- Reaksi: Guru menjawab bahwa hal tersebut untuk melatih disiplin.\n- Koda: Siswa menyindir guru agar juga disiplin mengoreksi tugas.\n\nKaidah kebahasaan:\n1) Kalimat langsung → “Pak, mengapa tugas harus dikumpulkan tepat waktu?”\n2) Kata kerja → bertanya, menjawab, berkata, menyindir.\n3) Kata penghubung → “supaya”, “kalau begitu”, “karena”.\n4) Bahasa sindiran → “Kalau begitu, Bapak juga harus disiplin mengoreksi tugas kami.”\n\nCatatan: siswa bebas memilih teks apa pun selama analisis strukturnya lengkap dan kaidah kebahasaannya dibuktikan."
+  },
+  {
+    no: 9,
+    topik: "Menulis teks anekdot orisinal",
+    bobot: 12,
+    teks: "Buatlah sebuah teks anekdot orisinal yang memiliki struktur lengkap (abstraksi, orientasi, krisis, reaksi, koda) dan mengandung kritik sosial yang disampaikan secara santun!",
+    poin: [
+      "Ada judul dan teks anekdot orisinal (bukan menyalin contoh yang ada)",
+      "Struktur lengkap: abstraksi, orientasi, krisis, reaksi, koda",
+      "Mengandung kritik sosial yang jelas (misal: sampah, kedisiplinan, fasilitas sekolah, kebiasaan siswa)",
+      "Ada unsur lucu/humor",
+      "Kritik disampaikan secara santun, tidak kasar atau menyerang pribadi",
+      "Contoh acuan: judul “Sampah di Sekolah” — siswa melihat sampah berserakan, temannya membuang bungkus makanan di samping tempat sampah dengan alasan “kan sudah dekat”, lalu disindir “kalau begitu tempat sampahnya kita taruh di tengah lapangan saja”, akhirnya temannya tertawa dan membuang sampah pada tempatnya"
+    ],
+    kunci: "Contoh jawaban acuan:\nJudul: Sampah di Sekolah\n\nSuatu pagi, seorang siswa melihat banyak sampah berserakan di sekitar tempat sampah. Ia melihat temannya membuang bungkus makanan di samping tempat sampah.\n“Kenapa tidak dibuang ke dalam?” tanyanya.\nTemannya menjawab, “Kan sudah dekat dengan tempat sampah.”\nSiswa itu berkata, “Kalau begitu, tempat sampahnya kita taruh di tengah lapangan saja.”\nTemannya tertawa lalu mengambil sampah tersebut dan membuangnya ke tempat sampah.\n\nStruktur: abstraksi (kondisi sampah berserakan), orientasi (siswa melihat temannya membuang sampah), krisis (temannya membuang sampah di samping tempat sampah), reaksi (sindiran tentang menaruh tempat sampah di tengah lapangan), koda (temannya sadar dan membuang sampah dengan benar).\n\nCatatan penilaian: nilai tinggi bila struktur lengkap, kritik sosial jelas, ada humor, dan bahasa santun. Judul/tema boleh berbeda."
+  },
+  {
+    no: 10,
+    topik: "Rancangan komik 4 panel",
+    bobot: 10,
+    teks: "Ubahlah teks anekdot yang telah kamu buat menjadi rancangan komik minimal 4 panel! Sertakan adegan, dialog, dan ekspresi tokoh.",
+    poin: [
+      "Menyediakan minimal 4 panel (boleh lebih)",
+      "Setiap panel mencantumkan adegan/latar",
+      "Setiap panel mencantumkan dialog",
+      "Setiap panel mencantumkan ekspresi tokoh (misal: kaget, tersenyum menyindir, tertawa, malu)",
+      "Rancangan komik nyambung dengan teks anekdot yang dibuat pada soal nomor 9",
+      "Contoh acuan: Panel 1 siswa melihat sampah berserakan (“Kok sampahnya ada di luar tempat sampah?”); Panel 2 temannya membuang sampah di samping tempat sampah (“Kan sudah dekat.”); Panel 3 siswa tersenyum menyindir (“Kalau begitu, tempat sampahnya kita taruh di tengah lapangan saja.”); Panel 4 temannya mengambil sampah dan membuangnya dengan benar (“Iya juga, lebih baik dibuang ke tempatnya.”)"
+    ],
+    kunci: "Contoh rancangan komik 4 panel (lanjutan teks “Sampah di Sekolah”):\n\nPanel 1: Siswa melihat sampah berserakan di sekitar tempat sampah. Adegan: halaman sekolah pagi hari. Dialog: “Kok sampahnya ada di luar tempat sampah?” Ekspresi: heran/kecewa.\n\nPanel 2: Temannya membuang sampah di samping tempat sampah. Adegan: dekat tempat sampah. Dialog: “Kan sudah dekat.” Ekspresi: santai/tidak peduli.\n\nPanel 3: Siswa tersenyum menyindir. Adegan: keduanya berhadapan. Dialog: “Kalau begitu, tempat sampahnya kita taruh di tengah lapangan saja.” Ekspresi: tersenyum menyindir.\n\nPanel 4: Temannya mengambil sampah dan membuangnya dengan benar. Adegan: tempat sampah. Dialog: “Iya juga, lebih baik dibuang ke tempatnya.” Ekspresi: malu/tertawa kecil.\n\nCatatan: minimal 4 panel, setiap panel wajib memuat adegan, dialog, dan ekspresi."
+  }
+];
+
+/* ---------- 2. PROVIDER AI ---------- */
+const PROVIDERS = {
+  gemini: {
+    label: "Google Gemini",
+    models: ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest", "gemini-1.5-flash"],
+    helper: 'Dapatkan API key gratis di <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Key biasanya diawali <b>AIza…</b>',
+    request: async function (key, prompt, opt) {
+      const o = opt || {};
+      const model = o.model || "gemini-2.5-flash";
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+      const gen = { temperature: 0.25, maxOutputTokens: o.maxTokens || 2048 };
+      if (o.json) gen.responseMimeType = "application/json";
+      if (model.indexOf("gemini-2.5") === 0) gen.thinkingConfig = { thinkingBudget: 0 };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: gen })
+      });
+      const data = await res.json().catch(function () { return null; });
+      if (!res.ok) {
+        const msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+        const e = new Error(msg); e.status = res.status; throw e;
+      }
+      const cand = data && data.candidates && data.candidates[0];
+      const parts = (cand && cand.content && cand.content.parts) || [];
+      const text = parts.map(function (p) { return p.text || ""; }).join("").trim();
+      if (!text) throw new Error("Model tidak mengembalikan teks (mungkin diblokir filter keamanan).");
+      return text;
     }
-  ]
+  },
+  openai: {
+    label: "OpenAI",
+    models: ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4o"],
+    helper: 'Dapatkan API key di <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI Platform</a>. Key biasanya diawali <b>sk-…</b>',
+    request: async function (key, prompt, opt) {
+      const o = opt || {};
+      const model = o.model || "gpt-4o-mini";
+      const body = {
+        model: model,
+        messages: [{ role: "user", content: prompt }],
+        temperature: 0.25,
+        max_completion_tokens: o.maxTokens || 2048
+      };
+      if (o.json) body.response_format = { type: "json_object" };
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json().catch(function () { return null; });
+      if (!res.ok) {
+        const msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+        const e = new Error(msg); e.status = res.status; throw e;
+      }
+      const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (!text) throw new Error("Model tidak mengembalikan teks.");
+      return String(text).trim();
+    }
+  },
+  anthropic: {
+    label: "Anthropic",
+    models: ["claude-3-5-haiku-latest", "claude-3-5-sonnet-latest", "claude-sonnet-4-5", "claude-3-7-sonnet-latest"],
+    helper: 'Dapatkan API key di <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic Console</a>. Key biasanya diawali <b>sk-ant-…</b>',
+    request: async function (key, prompt, opt) {
+      const o = opt || {};
+      const model = o.model || "claude-3-5-haiku-latest";
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": key,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({ model: model, max_tokens: o.maxTokens || 2048, temperature: 0.25, messages: [{ role: "user", content: prompt }] })
+      });
+      const data = await res.json().catch(function () { return null; });
+      if (!res.ok) {
+        const msg = (data && data.error && data.error.message) || ("HTTP " + res.status);
+        const e = new Error(msg); e.status = res.status; throw e;
+      }
+      const blocks = (data && data.content) || [];
+      const text = blocks.filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text || ""; }).join("").trim();
+      if (!text) throw new Error("Model tidak mengembalikan teks.");
+      return text;
+    }
+  }
+};
+
+/* ---------- 3. STATE ---------- */
+const state = {
+  provider: null,
+  apiKey: null,
+  model: null,
+  verified: false,
+  providerLabel: "",
+  answers: {},
+  results: {},
+  current: 0,
+  reviewShown: 0,
+  reviewTarget: 0,
+  ticker: null
+};
+
+/* ---------- 4. HELPERS ---------- */
+const $ = function (id) { return document.getElementById(id); };
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function showScreen(name) {
+  ["home", "quiz", "review", "result"].forEach(function (n) {
+    $("screen-" + n).classList.toggle("active", n === name);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function toast(kind, title, msg, ms) {
+  const el = document.createElement("div");
+  el.className = "toast " + kind;
+  const ic = kind === "ok" ? "✅" : kind === "err" ? "⛔" : "ℹ️";
+  el.innerHTML = '<div class="ic">' + ic + "</div><div><h6>" + esc(title) + "</h6><p>" + esc(msg) + "</p></div>";
+  $("toasts").appendChild(el);
+  setTimeout(function () {
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, 400);
+  }, ms || 6500);
+}
+function maskKey(k) {
+  if (!k) return "";
+  if (k.length <= 12) return k.slice(0, 3) + "…";
+  return k.slice(0, 7) + "••••" + k.slice(-4);
+}
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+/* ---------- 5. RENDER HOME ---------- */
+function renderHome() {
+  const wrap = $("qPreview");
+  wrap.innerHTML = QUESTIONS.map(function (q) {
+    const first = q.teks.split("\n")[0];
+    const short = first.length > 108 ? first.slice(0, 108) + "…" : first;
+    return '<div class="qp"><div class="num">' + q.no + '</div><div><p>' + esc(short) + "</p></div></div>";
+  }).join("");
 }
 
-Data Kuis:
-${JSON.stringify(studentAnswers, null, 2)}`;
+/* ---------- 6. API KEY MODAL ---------- */
+let selProvider = null;
 
-            let aiResult = null;
+function openModal() {
+  $("overlay").classList.add("open");
+  if (state.provider) selectProvider(state.provider);
+  else selectProvider(null);
+}
+function closeModal() { $("overlay").classList.remove("open"); }
 
-            try {
-                if (appState.provider === 'gemini') {
-                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${appState.apiKey}`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ 
-                            contents: [{ parts: [{ text: prompt }] }],
-                            generationConfig: { response_mime_type: "application/json" }
-                        })
-                    });
-                    const data = await res.json();
-                    aiResult = data.candidates[0].content.parts[0].text;
-                } 
-                else if (appState.provider === 'openai') {
-                    const res = await fetch('https://api.openai.com/v1/chat/completions', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appState.apiKey}` },
-                        body: JSON.stringify({ 
-                            model: "gpt-3.5-turbo", 
-                            messages: [{ role: "user", content: prompt }],
-                            response_format: { type: "json_object" }
-                        })
-                    });
-                    const data = await res.json();
-                    aiResult = data.choices[0].message.content;
-                } 
-                else if (appState.provider === 'anthropic') {
-                    const res = await fetch('https://api.anthropic.com/v1/messages', {
-                        method: 'POST',
-                        headers: { 
-                            'Content-Type': 'application/json', 
-                            'x-api-key': appState.apiKey, 
-                            'anthropic-version': '2023-06-01',
-                            'anthropic-dangerous-direct-browser-access': 'true'
-                        },
-                        body: JSON.stringify({ 
-                            model: "claude-3-haiku-20240307", 
-                            max_tokens: 2000, 
-                            messages: [{ role: "user", content: prompt }] 
-                        })
-                    });
-                    const data = await res.json();
-                    aiResult = data.content[0].text;
-                }
+function selectProvider(p) {
+  selProvider = p;
+  document.querySelectorAll("#provList button").forEach(function (b) {
+    b.classList.toggle("sel", b.getAttribute("data-prov") === p);
+  });
+  $("keyHelper").innerHTML = p ? PROVIDERS[p].helper : "Pilih salah satu penyedia AI di atas terlebih dahulu.";
+  setStatus(null);
+  if (p && state.provider === p && state.apiKey) $("keyInput").value = state.apiKey;
+  else if (p) $("keyInput").value = "";
+}
+function setStatus(kind, html) {
+  const el = $("keyStatus");
+  if (!kind) { el.className = "status"; el.innerHTML = ""; return; }
+  el.className = "status show " + kind;
+  const icon = kind === "load" ? '<span class="spin"></span>' : kind === "ok" ? "✅" : "⛔";
+  el.innerHTML = icon + "<span>" + html + "</span>";
+}
+function updateKeyChip() {
+  const chip = $("keyChip");
+  const txt = $("keyChipText");
+  if (state.verified) {
+    chip.classList.add("on");
+    txt.textContent = state.providerLabel + " • " + maskKey(state.apiKey);
+  } else {
+    chip.classList.remove("on");
+    txt.textContent = "API Key belum diatur";
+  }
+  $("btnStartTop").disabled = !state.verified;
+  $("btnStartTop").title = state.verified ? "Mulai kuis" : "Atur API key terlebih dahulu";
+}
 
-                // Parsing JSON (handling markdown blok opsional)
-                let cleanJson = aiResult.replace(/```json/g, '').replace(/```/g, '').trim();
-                const parsedResult = JSON.parse(cleanJson);
-                
-                // Finish Progress bar
-                clearInterval(interval);
-                progressEl.style.width = '100%';
-                progressText.textContent = 'Reviewing Your Answer... (100%)';
+async function tryModels(providerKey, opts) {
+  const prov = PROVIDERS[providerKey];
+  let lastErr = null;
+  for (let i = 0; i < prov.models.length; i++) {
+    const model = prov.models[i];
+    try {
+      const text = await prov.request(state_pendingKey, "Balas hanya dengan satu kata: OK", {
+        model: model,
+        maxTokens: opts && opts.maxTokens ? opts.maxTokens : 16,
+        json: false
+      });
+      return { model: model, sample: text };
+    } catch (e) {
+      lastErr = e;
+      const m = (e.message || "").toLowerCase();
+      const isModelIssue = m.indexOf("model") >= 0 || m.indexOf("not found") >= 0 || m.indexOf("not exist") >= 0 ||
+        m.indexOf("unsupported") >= 0 || (e.status === 404);
+      const isKeyIssue = e.status === 401 || e.status === 403 || m.indexOf("api key") >= 0 || m.indexOf("api_key") >= 0 ||
+        m.indexOf("permission") >= 0 || m.indexOf("authentication") >= 0 || m.indexOf("invalid") >= 0 || m.indexOf("credit") >= 0 || m.indexOf("quota") >= 0;
+      if (isKeyIssue && !isModelIssue) throw e;
+      if (!isModelIssue) throw e;
+    }
+  }
+  throw lastErr || new Error("Tidak ada model yang dapat diakses dengan key ini.");
+}
 
-                setTimeout(() => {
-                    renderResult(parsedResult, studentAnswers);
-                }, 500);
+/* holder sementara untuk key saat pengujian */
+let state_pendingKey = "";
 
-            } catch (error) {
-                clearInterval(interval);
-                alert("Terjadi kesalahan saat menghubungi API. Pastikan kuota/koneksi aman. Error: " + error.message);
-                // Fallback to quiz
-                document.getElementById('screen-loading').classList.add('hidden');
-                document.getElementById('screen-quiz').classList.remove('hidden');
-            }
+async function testAndSaveKey() {
+  const key = $("keyInput").value.trim();
+  if (!selProvider) { setStatus("err", "Pilih penyedia AI terlebih dahulu."); toast("err", "API Key belum lengkap", "Silakan pilih penyedia AI (Gemini/OpenAI/Anthropic)."); return; }
+  if (!key) { setStatus("err", "API key masih kosong. Tempel key-mu terlebih dahulu."); toast("err", "API Key kosong", "Tempel API key terlebih dahulu."); return; }
+
+  const btn = $("btnTestSave");
+  btn.disabled = true;
+  setStatus("load", "Menguji API key ke <b>" + PROVIDERS[selProvider].label + "</b>… mohon tunggu.");
+  state_pendingKey = key;
+
+  try {
+    const out = await tryModels(selProvider, { maxTokens: 16 });
+    state_pendingKey = "";
+    state.provider = selProvider;
+    state.apiKey = key;
+    state.model = out.model;
+    state.providerLabel = PROVIDERS[selProvider].label;
+    state.verified = true;
+    updateKeyChip();
+    setStatus("ok", "<b>API KEY BEKERJA</b> — " + PROVIDERS[selProvider].label + " (model: <b>" + esc(out.model) + "</b>). Silakan lanjut ke kuis.");
+    toast("ok", "API KEY BEKERJA", PROVIDERS[selProvider].label + " • " + out.model + " siap digunakan. Kamu bisa mulai kuis sekarang.", 7000);
+    setTimeout(function () { closeModal(); }, 1400);
+  } catch (e) {
+    state_pendingKey = "";
+    state.verified = false;
+    state.provider = null;
+    state.apiKey = null;
+    state.model = null;
+    updateKeyChip();
+    let reason = e && e.message ? e.message : "Kesalahan tidak diketahui.";
+    if (e && e.status === 401) reason = "API key tidak valid / tidak dikenali (" + reason + ")";
+    if (e && e.status === 403) reason = "Akses ditolak / key tidak punya izin (" + reason + ")";
+    if (e && e.status === 429) reason = "Kuota habis atau terlalu banyak permintaan (" + reason + ")";
+    if (e && e.name === "TypeError") reason = "Gagal terhubung ke server penyedia AI (periksa koneksi internet / pemblokir). Detail: " + reason;
+    setStatus("err", "<b>API KEY TIDAK BEKERJA</b><br>" + esc(reason));
+    toast("err", "API KEY TIDAK BEKERJA", reason, 9000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function removeKey() {
+  state.provider = null; state.apiKey = null; state.model = null; state.verified = false; state.providerLabel = "";
+  $("keyInput").value = ""; $("keyInput").type = "password";
+  setStatus(null);
+  selectProvider(null);
+  updateKeyChip();
+  toast("info", "API Key dihapus", "Tombol Start Quiz dinonaktifkan sampai kamu mengatur API key baru.");
+}
+
+/* ---------- 7. QUIZ ---------- */
+function startQuiz() {
+  if (!state.verified) {
+    toast("err", "API Key wajib diatur", "Klik “Set API Key”, pilih penyedia AI, lalu simpan key yang sudah lolos uji.");
+    openModal();
+    return;
+  }
+  state.current = 0;
+  state.answers = {};
+  state.results = {};
+  renderNav();
+  renderQuestion();
+  showScreen("quiz");
+}
+function renderNav() {
+  const g = $("navGrid");
+  g.innerHTML = QUESTIONS.map(function (q, i) {
+    const filled = (state.answers[i] || "").trim().length > 0;
+    return '<button data-i="' + i + '" class="' + (filled ? "filled " : "") + (i === state.current ? "now" : "") + '">' + q.no + "</button>";
+  }).join("");
+  g.querySelectorAll("button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      saveAnswer();
+      state.current = parseInt(b.getAttribute("data-i"), 10);
+      renderNav(); renderQuestion();
+    });
+  });
+}
+function updateNavDot() {
+  const btn = document.querySelector('#navGrid button[data-i="' + state.current + '"]');
+  if (!btn) return;
+  btn.classList.toggle("filled", ($("answerBox").value || "").trim().length > 0);
+}
+function renderQuestion() {
+  const q = QUESTIONS[state.current];
+  $("qTag").textContent = "Soal " + q.no;
+  $("qBobot").textContent = "Bobot " + q.bobot + " poin";
+  $("qKicker").textContent = "SOAL " + q.no + " DARI " + QUESTIONS.length + " • " + q.topik.toUpperCase();
+  $("qText").textContent = q.teks;
+  $("qText").classList.toggle("quote", q.teks.indexOf("\n\n“") >= 0);
+  const box = $("answerBox");
+  box.value = state.answers[state.current] || "";
+  updateCount();
+  $("quizBar").style.width = (((state.current + 1) / QUESTIONS.length) * 100) + "%";
+  $("btnPrev").disabled = state.current === 0;
+  $("btnNext").textContent = state.current === QUESTIONS.length - 1 ? "✅ Selesai & Nilai" : "Selanjutnya →";
+}
+function updateCount() {
+  const n = $("answerBox").value.length;
+  $("charCount").textContent = n + " karakter";
+}
+function saveAnswer() { state.answers[state.current] = $("answerBox").value; }
+function goNext() {
+  saveAnswer();
+  if (state.current === QUESTIONS.length - 1) { finishQuiz(); return; }
+  state.current++;
+  renderNav(); renderQuestion();
+}
+function goPrev() {
+  saveAnswer();
+  if (state.current > 0) { state.current--; renderNav(); renderQuestion(); }
+}
+function clearAnswer() {
+  $("answerBox").value = "";
+  updateCount();
+  saveAnswer();
+  renderNav();
+}
+function finishQuiz() {
+  saveAnswer();
+  const empty = QUESTIONS.filter(function (q, i) { return !(state.answers[i] || "").trim(); });
+  const msg = empty.length
+    ? "Masih ada " + empty.length + " soal yang belum dijawab (nomor " + empty.map(function (q) { return q.no; }).join(", ") + "). Soal kosong akan diberi nilai 0. Lanjut menilai sekarang?"
+    : "Semua soal sudah dijawab. Kirim jawabanmu untuk dinilai oleh AI sekarang?";
+  if (!window.confirm(msg)) return;
+  runGrading();
+}
+
+/* ---------- 8. GRADING ---------- */
+function buildGradePrompt(q, answer) {
+  const poin = q.poin.map(function (p, i) { return (i + 1) + ") " + p; }).join("\n");
+  return "Anda adalah guru Bahasa Indonesia kelas 10 SMA yang teliti, adil, dan suportif. Tugas Anda menilai satu jawaban essay siswa.\n\n" +
+    "SOAL NOMOR " + q.no + " (" + q.topik + "):\n" + q.teks + "\n\n" +
+    "KUNCI JAWABAN ACUAN:\n" + q.kunci + "\n\n" +
+    "POIN PENTING YANG HARUS MUNCUL:\n" + poin + "\n\n" +
+    "JAWABAN SISWA:\n\"\"\"\n" + answer + "\n\"\"\"\n\n" +
+    "ATURAN PENILAIAN:\n" +
+    "- Beri skor 0-100 (bilangan bulat) untuk jawaban siswa.\n" +
+    "- Jawaban yang benar secara MAKNA tetapi berbeda kata/kalimat TETAP diberi nilai penuh. Jangan menuntut kesamaan redaksi dengan kunci.\n" +
+    "- Sesuaikan dengan jumlah poin yang diminta soal (misal: 'minimal empat ciri' berarti 4 ciri benar = nilai penuh).\n" +
+    "- Untuk soal produktif (membuat teks anekdot / rancangan komik), nilai orisinalitas, kelengkapan struktur, kesesuaian isi, dan kesantunan bahasa. Tema boleh berbeda dari kunci.\n" +
+    "- Jawaban kosong / tidak relevan / hanya menyalin pertanyaan = skor 0-15.\n" +
+    "- Ulasan ditulis dalam Bahasa Indonesia yang jelas dan ramah, maksimal 90 kata, sebutkan apa yang sudah benar dan apa yang kurang.\n" +
+    "- Saran berisi 1-3 butir perbaikan singkat.\n\n" +
+    "Balas HANYA dengan JSON valid (tanpa penjelasan tambahan, tanpa markdown) dengan format:\n" +
+    '{"skor": <angka 0-100>, "status": "<Tepat|Sebagian|Kurang>", "ulasan": "<ulasan singkat>", "saran": ["<saran 1>", "<saran 2>"]}';
+}
+
+function parseJSONLoose(txt) {
+  let t = String(txt || "").trim();
+  t = t.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a >= 0 && b > a) t = t.slice(a, b + 1);
+  try { return JSON.parse(t); } catch (e) { /* lanjut ke fallback */ }
+  const m = t.match(/"skor"\s*:\s*(-?\d+(?:[.,]\d+)?)/i);
+  if (m) {
+    const ulasan = (t.match(/"ulasan"\s*:\s*"([\s\S]*?)"/i) || [])[1] || "Penilaian diterima.";
+    return { skor: Number(m[1].replace(",", ".")), status: "Sebagian", ulasan: ulasan, saran: [] };
+  }
+  throw new Error("Format balasan AI tidak dapat dibaca.");
+}
+
+async function aiRequest(prompt, opts) {
+  const o = opts || {};
+  const prov = PROVIDERS[state.provider];
+  const chain = [state.model].concat(prov.models.filter(function (m) { return m !== state.model; }));
+  let lastErr = null;
+  for (let i = 0; i < chain.length; i++) {
+    try {
+      return await prov.request(state.apiKey, prompt, { json: !!o.json, maxTokens: o.maxTokens || 1200, model: chain[i] });
+    } catch (e) {
+      lastErr = e;
+      const m = (e.message || "").toLowerCase();
+      const modelIssue = m.indexOf("model") >= 0 || m.indexOf("not found") >= 0 || m.indexOf("not exist") >= 0 || m.indexOf("unsupported") >= 0 || e.status === 404;
+      if (!modelIssue) throw e;
+    }
+  }
+  throw lastErr || new Error("Gagal menghubungi model AI.");
+}
+
+async function gradeAnswer(q, answer) {
+  const prompt = buildGradePrompt(q, answer);
+  let txt;
+  try {
+    txt = await aiRequest(prompt, { json: true, maxTokens: 1200 });
+  } catch (e) {
+    // beberapa model tidak mendukung mode JSON → coba tanpa mode JSON
+    txt = await aiRequest(prompt, { json: false, maxTokens: 1200 });
+  }
+  const obj = parseJSONLoose(txt);
+  let saran = obj.saran;
+  if (typeof saran === "string") saran = [saran];
+  if (!Array.isArray(saran)) saran = [];
+  return {
+    skor: clamp(Math.round(Number(obj.skor) || 0), 0, 100),
+    status: obj.status ? String(obj.status) : "Dinilai",
+    ulasan: obj.ulasan ? String(obj.ulasan) : "Tidak ada ulasan.",
+    saran: saran.slice(0, 4).map(String),
+    raw: txt
+  };
+}
+
+function renderReviewSteps() {
+  $("reviewSteps").innerHTML = QUESTIONS.map(function (q, i) {
+    const r = state.results[i];
+    const act = (!r && i === state.graded) ? " act" : "";
+    const done = r ? " done" : "";
+    const label = r ? (r.error ? "Gagal dinilai — " : "Selesai — ") + "Soal " + q.no + " (" + (r.error ? "error" : r.skor + " poin") + ")" : "Soal " + q.no + " — " + q.topik;
+    const icon = r ? (r.error ? "!" : "✓") : (i === state.graded ? "•" : "");
+    return '<div class="step' + done + act + '"><span class="b">' + icon + "</span><span>" + esc(label) + "</span></div>";
+  }).join("");
+}
+state.graded = 0;
+
+function renderReviewProgress() {
+  const pct = state.reviewShown;
+  $("reviewPct").textContent = pct;
+  $("reviewTitle").textContent = "Reviewing Your Answer... (" + pct + "%)";
+  const C = 2 * Math.PI * 72;
+  $("reviewRing").setAttribute("stroke-dashoffset", String(C * (1 - pct / 100)));
+}
+function startTicker() {
+  state.reviewShown = 0;
+  state.reviewTarget = 3;
+  renderReviewProgress();
+  if (state.ticker) clearInterval(state.ticker);
+  state.ticker = setInterval(function () {
+    if (state.reviewShown < state.reviewTarget) {
+      state.reviewShown = Math.min(state.reviewTarget, state.reviewShown + 1);
+      renderReviewProgress();
+    }
+  }, 85);
+}
+function stopTicker() { if (state.ticker) { clearInterval(state.ticker); state.ticker = null; } }
+function waitForFull() {
+  return new Promise(function (resolve) {
+    const iv = setInterval(function () {
+      if (state.reviewShown >= 100) { clearInterval(iv); resolve(); }
+    }, 60);
+    setTimeout(function () { clearInterval(iv); resolve(); }, 4000);
+  });
+}
+
+async function runGrading() {
+  showScreen("review");
+  state.graded = 0;
+  state.results = {};
+  renderReviewSteps();
+  startTicker();
+  let fatalError = null;
+
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const q = QUESTIONS[i];
+    const ans = (state.answers[i] || "").trim();
+    $("reviewNow").textContent = "Memeriksa soal " + q.no + " dari " + QUESTIONS.length + " • " + q.topik;
+    renderReviewSteps();
+    if (!ans) {
+      state.results[i] = { skor: 0, status: "Kosong", ulasan: "Soal ini tidak dijawab. Coba jawab dengan kalimatmu sendiri agar bisa dinilai.", saran: ["Baca kembali materi teks anekdot.", "Tulis jawaban minimal 1-2 kalimat."], error: false };
+    } else {
+      try {
+        state.results[i] = await gradeAnswer(q, ans);
+      } catch (e) {
+        try {
+          state.results[i] = await gradeAnswer(q, ans); // sekali percobaan ulang
+        } catch (e2) {
+          state.results[i] = { error: true, message: (e2 && e2.message) ? e2.message : "Gagal menghubungi AI." };
+          if (i === 0) fatalError = state.results[i].message;
         }
+      }
+    }
+    state.graded = i + 1;
+    state.reviewTarget = Math.round((state.graded / QUESTIONS.length) * 100);
+    renderReviewSteps();
+  }
 
-        function renderResult(resultData, studentAnswers) {
-            document.getElementById('screen-loading').classList.add('hidden');
-            document.getElementById('screen-loading').classList.remove('flex');
-            document.getElementById('screen-result').classList.remove('hidden');
-            document.getElementById('screen-result').classList.add('flex');
+  $("reviewNow").textContent = "Menyusun hasil penilaian…";
+  state.reviewTarget = 100;
+  await waitForFull();
+  stopTicker();
+  renderResults();
+  showScreen("result");
 
-            document.getElementById('final-score').textContent = resultData.total_score || 0;
+  const failed = Object.keys(state.results).filter(function (k) { return state.results[k].error; }).length;
+  if (failed === QUESTIONS.length) {
+    showScreen("result");
+    toast("err", "Penilaian gagal", "Semua soal gagal dinilai: " + (fatalError || "periksa API key/koneksi lalu coba lagi."), 12000);
+  } else if (failed > 0) {
+    toast("info", "Sebagian soal gagal dinilai", failed + " soal gagal dinilai. Gunakan tombol “Nilai Ulang Soal yang Gagal”.", 9000);
+  } else {
+    toast("ok", "Penilaian selesai", "Semua jawaban berhasil dikoreksi. Skor akhir: " + finalScore() + "/100.", 6000);
+  }
+}
 
-            const container = document.getElementById('result-container');
-            container.innerHTML = '';
+/* ---------- 9. RESULT ---------- */
+function finalScore() {
+  let tot = 0;
+  QUESTIONS.forEach(function (q, i) {
+    const r = state.results[i];
+    if (r && !r.error && typeof r.skor === "number") tot += r.skor * q.bobot;
+  });
+  return Math.round(tot / 100);
+}
+function gradeInfo(sc) {
+  if (sc >= 90) return { l: "A — Sangat Baik", c: "background:#e6f8ef;color:#0b7a48" };
+  if (sc >= 80) return { l: "B — Baik", c: "background:#e8f0ff;color:#1f5fd0" };
+  if (sc >= 70) return { l: "C — Cukup", c: "background:#fff5e0;color:#96610a" };
+  if (sc >= 60) return { l: "D — Kurang", c: "background:#ffeaee;color:#b01c36" };
+  return { l: "E — Perlu Belajar Lagi", c: "background:#ffeaee;color:#b01c36" };
+}
+function scoreClass(s) { return s >= 80 ? "s-hi" : s >= 60 ? "s-mid" : "s-low"; }
 
-            const evaluations = resultData.evaluations || [];
+function renderResults() {
+  const sc = finalScore();
+  const g = gradeInfo(sc);
+  const C = 2 * Math.PI * 72;
+  $("finalScore").textContent = sc;
+  $("scoreRing").setAttribute("stroke-dashoffset", String(C * (1 - sc / 100)));
+  $("gradeBadge").textContent = g.l;
+  $("gradeBadge").setAttribute("style", g.c);
 
-            evaluations.forEach((eval, index) => {
-                const statColor = eval.score === 10 ? 'text-green-600 bg-green-100' : (eval.score > 0 ? 'text-yellow-600 bg-yellow-100' : 'text-red-600 bg-red-100');
-                const studentAns = studentAnswers[index].student_answer || '<i class="text-gray-400">Tidak dijawab</i>';
-                
-                const resDiv = document.createElement('div');
-                resDiv.className = 'mb-6 pb-6 border-b border-gray-200 last:border-0';
-                resDiv.innerHTML = `
-                    <div class="flex justify-between items-start mb-2">
-                        <h4 class="font-bold text-gray-800 flex-1"><span class="text-indigo-600">Q${index + 1}.</span> ${studentAnswers[index].question.replace(/\n/g, '<br>')}</h4>
-                        <span class="ml-4 px-3 py-1 rounded-full text-xs font-bold ${statColor}">${eval.score}/10 Poin</span>
-                    </div>
-                    <div class="bg-gray-50 p-3 rounded-lg text-sm mb-2 text-gray-600">
-                        <strong>Jawaban Kamu:</strong><br>
-                        ${studentAns.replace(/\n/g, '<br>')}
-                    </div>
-                    <p class="text-sm text-gray-700"><i class="fas fa-comment-dots text-indigo-400 mr-1"></i> <strong>Komentar AI:</strong> ${eval.feedback}</p>
-                `;
-                container.appendChild(resDiv);
-            });
-        }
-    </script>
+  const done = Object.keys(state.results).filter(function (k) { return !state.results[k].error; }).length;
+  $("resultTitle").textContent = "Hasil Penilaian Kuis Teks Anekdot";
+  $("resultDesc").innerHTML = "Dinilai otomatis oleh <b>" + esc(state.providerLabel || "AI") + "</b> (model <b>" + esc(state.model || "-") + "</b>). " +
+    done + " dari " + QUESTIONS.length + " soal berhasil dikoreksi.";
+  $("resultTags").innerHTML = '<span class="tag">🤖 ' + esc(state.providerLabel || "AI") + '</span><span class="tag">📅 ' + new Date().toLocaleString("id-ID") + "</span>";
+
+  const answered = QUESTIONS.filter(function (q, i) { return (state.answers[i] || "").trim(); }).length;
+  const scores = QUESTIONS.map(function (q, i) { const r = state.results[i]; return r && !r.error ? r.skor : null; }).filter(function (v) { return v !== null; });
+  const best = scores.length ? Math.max.apply(null, scores) : 0;
+  const worst = scores.length ? Math.min.apply(null, scores) : 0;
+  const avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : 0;
+  $("statTiles").innerHTML =
+    '<div class="tile"><b>' + answered + "/" + QUESTIONS.length + '</b><span>Soal dijawab</span></div>' +
+    '<div class="tile"><b>' + avg + '</b><span>Rata-rata skor soal</span></div>' +
+    '<div class="tile"><b>' + best + '</b><span>Skor tertinggi</span></div>' +
+    '<div class="tile"><b>' + worst + '</b><span>Skor terendah</span></div>';
+
+  $("resList").innerHTML = QUESTIONS.map(function (q, i) {
+    const r = state.results[i] || {};
+    const ansTxt = (state.answers[i] || "").trim();
+    let badge, body;
+    if (r.error) {
+      badge = '<span class="scorebadge s-low">Error</span>';
+      body = '<div class="blockx"><h5>Status</h5><div class="box err">Soal ini gagal dinilai oleh AI: ' + esc(r.message || "-") + '</div></div>' +
+        '<div class="blockx"><h5>Jawabanmu</h5><div class="box">' + (ansTxt ? esc(ansTxt) : "<i>(tidak dijawab)</i>") + "</div></div>";
+    } else {
+      badge = '<span class="scorebadge ' + scoreClass(r.skor || 0) + '">' + (typeof r.skor === "number" ? r.skor : 0) + "</span>";
+      body =
+        '<div class="blockx"><h5>Jawabanmu</h5><div class="box">' + (ansTxt ? esc(ansTxt) : "<i>(tidak dijawab)</i>") + "</div></div>" +
+        '<div class="blockx"><h5>Ulasan AI ' + (r.status ? "• " + esc(r.status) : "") + '</h5><div class="box feedback">' + esc(r.ulasan || "-") + "</div></div>" +
+        (r.saran && r.saran.length ? '<div class="blockx"><h5>Saran Perbaikan</h5><ul class="saran">' + r.saran.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div>" : "") +
+        '<div class="blockx"><h5>Kunci Jawaban Acuan</h5><div class="box key">' + esc(q.kunci) + "</div></div>";
+    }
+    return '<div class="ritem" data-i="' + i + '">' +
+      '<div class="rhead"><span class="num">' + q.no + '</span><div class="t"><h4>' + esc(q.topik) + '</h4><p>' + esc(q.teks.split("\n")[0]) + '</p></div>' + badge + "</div>" +
+      '<div class="rbody">' + body + "</div></div>";
+  }).join("");
+
+  $("resList").querySelectorAll(".rhead").forEach(function (h) {
+    h.addEventListener("click", function () { h.parentElement.classList.toggle("open"); });
+  });
+
+  const failed = Object.keys(state.results).filter(function (k) { return state.results[k].error; });
+  $("btnRetryFailed").style.display = failed.length ? "inline-flex" : "none";
+  updateKeyChip();
+}
+
+async function retryFailed() {
+  const failed = QUESTIONS.map(function (q, i) { return i; }).filter(function (i) { return state.results[i] && state.results[i].error; });
+  if (!failed.length) return;
+  showScreen("review");
+  state.graded = Object.keys(state.results).filter(function (k) { return !state.results[k].error; }).length;
+  state.reviewShown = state.graded;
+  state.reviewTarget = Math.round((state.graded / QUESTIONS.length) * 100);
+  startTicker();
+  for (let n = 0; n < failed.length; n++) {
+    const i = failed[n];
+    const q = QUESTIONS[i];
+    $("reviewNow").textContent = "Menilai ulang soal " + q.no + "…";
+    renderReviewSteps();
+    try {
+      state.results[i] = await gradeAnswer(q, (state.answers[i] || "").trim());
+      state.graded++;
+    } catch (e) {
+      state.results[i] = { error: true, message: (e && e.message) ? e.message : "Masih gagal." };
+    }
+    state.reviewTarget = Math.round((state.graded / QUESTIONS.length) * 100);
+    renderReviewSteps();
+  }
+  state.reviewTarget = 100;
+  await waitForFull();
+  stopTicker();
+  renderResults();
+  showScreen("result");
+  const still = Object.keys(state.results).filter(function (k) { return state.results[k].error; }).length;
+  if (still) toast("err", "Masih ada yang gagal", still + " soal masih gagal dinilai. Periksa API key lalu coba lagi.", 9000);
+  else toast("ok", "Selesai", "Semua soal berhasil dinilai. Skor akhir: " + finalScore() + "/100.", 6000);
+}
+
+/* ---------- 10. EXPORT ---------- */
+function buildReportText() {
+  const sc = finalScore();
+  const g = gradeInfo(sc);
+  const L = [];
+  L.push("HASIL KUIS ESSAY — TEKS ANEKDOT (BAHASA INDONESIA KELAS 10)");
+  L.push("Nama: ____________________    Kelas: ____________    Tanggal: " + new Date().toLocaleString("id-ID"));
+  L.push("Penilai: " + (state.providerLabel || "-") + " (" + (state.model || "-") + ")");
+  L.push("SKOR AKHIR: " + sc + "/100  —  " + g.l);
+  L.push("=".repeat(64));
+  QUESTIONS.forEach(function (q, i) {
+    const r = state.results[i] || {};
+    L.push("");
+    L.push("SOAL " + q.no + " (" + q.topik + ") — Bobot " + q.bobot + " poin");
+    L.push(q.teks);
+    L.push("");
+    L.push("JAWABAN SISWA:");
+    L.push((state.answers[i] || "").trim() || "(tidak dijawab)");
+    L.push("");
+    if (r.error) {
+      L.push("SKOR: gagal dinilai — " + (r.message || "-"));
+    } else {
+      L.push("SKOR: " + (r.skor != null ? r.skor : 0) + "/100  (" + (r.status || "-") + ")");
+      L.push("ULASAN: " + (r.ulasan || "-"));
+      if (r.saran && r.saran.length) L.push("SARAN: " + r.saran.join(" | "));
+      L.push("");
+      L.push("KUNCI JAWABAN ACUAN:");
+      L.push(q.kunci);
+    }
+    L.push("-".repeat(64));
+  });
+  return L.join("\n");
+}
+function downloadReport() {
+  const blob = new Blob([buildReportText()], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "hasil-kuis-anekdot-kelas10.txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  toast("ok", "Hasil diunduh", "File hasil-kuis-anekdot-kelas10.txt tersimpan di perangkatmu.");
+}
+
+/* ---------- 11. EVENTS ---------- */
+function bind() {
+  $("btnStartTop").addEventListener("click", function () {
+    if (!state.verified) { openModal(); toast("info", "API Key wajib diatur", "Atur dan uji API key terlebih dahulu sebelum memulai kuis."); return; }
+    startQuiz();
+  });
+  $("btnSetKeyTop").addEventListener("click", openModal);
+  $("keyChip").addEventListener("click", openModal);
+  $("btnCloseModal").addEventListener("click", closeModal);
+  $("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+
+  document.querySelectorAll("#provList button").forEach(function (b) {
+    b.addEventListener("click", function () { selectProvider(b.getAttribute("data-prov")); });
+  });
+  $("btnEye").addEventListener("click", function () {
+    const i = $("keyInput");
+    i.type = i.type === "password" ? "text" : "password";
+  });
+  $("btnTestSave").addEventListener("click", testAndSaveKey);
+  $("btnRemoveKey").addEventListener("click", removeKey);
+  $("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") testAndSaveKey(); });
+
+  $("answerBox").addEventListener("input", function () { updateCount(); saveAnswer(); updateNavDot(); });
+  $("btnNext").addEventListener("click", goNext);
+  $("btnPrev").addEventListener("click", goPrev);
+  $("btnClear").addEventListener("click", clearAnswer);
+  $("btnFinishSide").addEventListener("click", finishQuiz);
+  $("btnQuit").addEventListener("click", function () {
+    saveAnswer();
+    if (window.confirm("Keluar dari kuis? Jawabanmu akan tetap tersimpan selama halaman ini tidak ditutup.")) showScreen("home");
+  });
+
+  $("btnRetryFailed").addEventListener("click", retryFailed);
+  $("btnRestart").addEventListener("click", function () {
+    if (window.confirm("Ulangi kuis dari awal? Semua jawaban dan hasil penilaian akan dihapus.")) startQuiz();
+  });
+  $("btnDownload").addEventListener("click", downloadReport);
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  $("btnBackHome").addEventListener("click", function () { showScreen("home"); });
+}
+
+/* ---------- 12. INIT ---------- */
+renderHome();
+bind();
+selectProvider(null);
+updateKeyChip();
+</script>
 </body>
 </html>
